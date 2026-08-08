@@ -276,12 +276,12 @@
                     "dates": [
                         {
                             "date": 8,
-                            "timeInSeconds": 7800
+                            "timeInSeconds": 9300
                         }
                     ]
                 }
             ]
         }
     ],
-    "totalRecordedTime": 750309
+    "totalRecordedTime": 751827
 }

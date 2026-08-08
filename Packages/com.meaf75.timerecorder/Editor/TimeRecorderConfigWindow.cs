@@ -11,11 +11,13 @@ namespace Meaf75.Unity {
 
         private Vector2 scrollPos = Vector2.zero;
 
-        private static readonly Vector2 windowSize = new(543, 380);
+        private static readonly Vector2 windowSize = new(543, 460);
 
         private static TimeRecorderConfigWindow instance;
 
         private static TimeRecorderScriptableObject pluginConfig;
+
+        private double lastRepaintTime;
 
         [MenuItem("Tools/Time recorder/Time recorder tools")]
         public static void Init() {
@@ -30,6 +32,23 @@ namespace Meaf75.Unity {
         private void OnEnable() {
             instance = this;
             pluginConfig = TimeRecorderScriptableObject.Get();
+
+            // Keep the next save countdown updated
+            EditorApplication.update += RepaintEverySecond;
+        }
+
+        private void OnDisable() {
+            EditorApplication.update -= RepaintEverySecond;
+        }
+
+        /// <summary> Repaints this window once per second so the countdown label stays updated </summary>
+        private void RepaintEverySecond() {
+            if (EditorApplication.timeSinceStartup - lastRepaintTime < 1.0) {
+                return;
+            }
+
+            lastRepaintTime = EditorApplication.timeSinceStartup;
+            Repaint();
         }
 
         void IHasCustomMenu.AddItemsToMenu(GenericMenu menu) {
@@ -66,6 +85,21 @@ namespace Meaf75.Unity {
                 ChangeTimeRecorderPauseState(!pluginConfig.paused);
             }
             GUILayout.EndHorizontal();
+
+            // Next save countdown section
+            GUILayout.Space(15);
+            EditorGUILayout.LabelField("Next save", EditorStyles.boldLabel);
+
+            var nextSaveTime = TimeRecorder.nextSaveTime;
+            var timeUntilNextSave = nextSaveTime - DateTime.Now;
+
+            if (nextSaveTime == DateTime.MinValue) {
+                EditorGUILayout.LabelField("Not started yet. Waiting for the first save cycle...");
+            } else if (timeUntilNextSave <= TimeSpan.Zero) {
+                EditorGUILayout.LabelField("Saving now...");
+            } else {
+                EditorGUILayout.LabelField($"Next save in {timeUntilNextSave.Minutes:00}:{timeUntilNextSave.Seconds:00}");
+            }
 
             // Save location section
             EditorGUI.BeginChangeCheck();

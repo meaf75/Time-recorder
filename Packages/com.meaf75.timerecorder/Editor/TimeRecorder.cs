@@ -12,7 +12,8 @@ namespace Meaf75.Unity {
     public class TimeRecorder {
         public static TimeRecorder Instance;
 
-        private static DateTime nextSaveTime;
+        /// <summary> Next scheduled save time, DateTime.MinValue if the save cycle has not been initialized yet </summary>
+        public static DateTime nextSaveTime;
         private static int saveOnMinutes = 5;
 
         private static DateTime nextRepaint;
@@ -70,7 +71,7 @@ namespace Meaf75.Unity {
         }
 
         private static bool SaveTimeRecorded(bool countdownCompleted) {
-            string timeRecorderJson = PlayerPrefs.GetString(TimeRecorderExtras.TIME_RECORDER_REGISTRY, "");
+            string timeRecorderJson = pluginConfig.LoadSaveData();
 
             // parse stored json data
             try {
@@ -84,8 +85,7 @@ namespace Meaf75.Unity {
             } catch (Exception e) {
                 Debug.LogError("Any error ocurred trying to parse TimeRecorder JSON, a json file backup will be generated & data will be refreshed: " + e);
 
-                PlayerPrefs.DeleteKey(TimeRecorderExtras.TIME_RECORDER_REGISTRY);
-                PlayerPrefs.Save();
+                pluginConfig.DeleteSaveData();
 
                 // Save local backgup
                 string fileName = string.Format(TimeRecorderExtras.CORRUPTED_JSON_BACKUP, DateTime.Now.Ticks);
@@ -229,7 +229,7 @@ namespace Meaf75.Unity {
 
         /// <summary> Returns TimeRecorderInfo based on the registry JSON data </summary>
         public static TimeRecorderInfo LoadTimeRecorderInfoFromRegistry() {
-            string timeRecorderJson = PlayerPrefs.GetString(TimeRecorderExtras.TIME_RECORDER_REGISTRY, "");
+            string timeRecorderJson = pluginConfig.LoadSaveData();
 
             try {
                 // Get data

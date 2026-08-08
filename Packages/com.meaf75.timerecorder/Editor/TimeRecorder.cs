@@ -33,6 +33,11 @@ namespace Meaf75.Unity {
         /// <summary> Update plugin in unity editor update event </summary>
         private static void TimeRecorderUpdate() {
 
+            if (pluginConfig == null) {
+                pluginConfig = TimeRecorderScriptableObject.Get();
+                return;
+            }
+
             if (pluginConfig.paused)
                 return;
 

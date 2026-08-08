@@ -71,7 +71,6 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
 # Just for this project, git repo contains only required assets for Unity git package
-[Pp]ackages
 .idea
 [Pp]roject[Ss]ettings
 .collabignore

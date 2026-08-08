@@ -1,0 +1,14 @@
+root = true
+
+[*.cs]
+# Migrated from omnisharp.json FormattingOptions.
+# Keep opening braces on the same line in C# declarations and blocks.
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
+
+[Assets/Plugins/FMOD/**.cs]
+# [Assets/Plugins/FMOD/src/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

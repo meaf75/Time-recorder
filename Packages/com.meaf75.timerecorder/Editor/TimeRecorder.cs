@@ -1,14 +1,12 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
 
-namespace Meaf75.Unity{
+namespace Meaf75.Unity {
 
     [InitializeOnLoad]
     public class TimeRecorder {
@@ -23,36 +21,34 @@ namespace Meaf75.Unity{
 
         private string registry_json;
 
-        public static bool isPaused;
+        private static TimeRecorderScriptableObject pluginConfig;
 
-        static TimeRecorder(){
-
-            isPaused = PlayerPrefs.GetInt(TimeRecorderExtras.TIME_RECORDER_PAUSE_P_PREF,0) == 1 ;
-
+        static TimeRecorder() {
+            pluginConfig = TimeRecorderScriptableObject.Get();
             // Restore callbacks
             EditorApplication.update += TimeRecorderUpdate;
             EditorApplication.quitting += () => SaveTimeRecorded(false);
         }
 
         /// <summary> Update plugin in unity editor update event </summary>
-        private static void TimeRecorderUpdate(){
+        private static void TimeRecorderUpdate() {
 
-            if (isPaused)
+            if (pluginConfig.paused)
                 return;
 
             // Initialize to start Time recorder
             InitializeSaveTime();
 
             // Do nothing if nextSaveTime not setted for some reason
-            if(nextSaveTime == DateTime.MinValue){
+            if (nextSaveTime == DateTime.MinValue) {
                 Debug.Log("Need start date");
                 return;
             }
 
-            if(nextSaveTime < DateTime.Now){
+            if (nextSaveTime < DateTime.Now) {
 
-                if(EditorApplication.timeSinceStartup < saveOnMinutes * 60){    // minutes to secods, timeSinceStartup is stored in seconds
-//                    Debug.Log("////////// No sr no voy a guardar ////////////");
+                if (EditorApplication.timeSinceStartup < saveOnMinutes * 60) {    // minutes to secods, timeSinceStartup is stored in seconds
+                                                                                  //                    Debug.Log("////////// No sr no voy a guardar ////////////");
 
                     // If true probably Unity Editor started recently
                     ReCalculateNextSave();
@@ -63,25 +59,25 @@ namespace Meaf75.Unity{
                 bool saved = SaveTimeRecorded(true);
 
                 // Get new nextRefresh
-                if(saved)
+                if (saved)
                     ReCalculateNextSave();
             }
         }
 
-        private static bool SaveTimeRecorded(bool countdownCompleted){
+        private static bool SaveTimeRecorded(bool countdownCompleted) {
             string timeRecorderJson = PlayerPrefs.GetString(TimeRecorderExtras.TIME_RECORDER_REGISTRY, "");
 
             // parse stored json data
-            try{
+            try {
                 // Is a new time recorder?
-                if(string.IsNullOrEmpty(timeRecorderJson)){
+                if (string.IsNullOrEmpty(timeRecorderJson)) {
                     timeRecorderInfo = InitializeTimeRecorder();
-                } else{
+                } else {
                     timeRecorderInfo = JsonUtility.FromJson<TimeRecorderInfo>(timeRecorderJson);
                 }
 
-            } catch(Exception e){
-                Debug.LogError("Any error ocurred trying to parse TimeRecorder JSON, a json file backup will be generated & data will be refreshed: "+e);
+            } catch (Exception e) {
+                Debug.LogError("Any error ocurred trying to parse TimeRecorder JSON, a json file backup will be generated & data will be refreshed: " + e);
 
                 PlayerPrefs.DeleteKey(TimeRecorderExtras.TIME_RECORDER_REGISTRY);
                 PlayerPrefs.Save();
@@ -102,13 +98,13 @@ namespace Meaf75.Unity{
 
             int secondsToAdd = saveOnMinutes * 60;
 
-            if(countdownCompleted){
+            if (countdownCompleted) {
                 // Add time reference for current date
                 dateTimeInfo.dayInfo.timeInSeconds += secondsToAdd;
-            } else{
-                if(EditorApplication.timeSinceStartup < saveOnMinutes * 60){
+            } else {
+                if (EditorApplication.timeSinceStartup < saveOnMinutes * 60) {
                     // Editor recently oppened so i should save EditorApplication.timeSinceStartup
-                    secondsToAdd = (int) EditorApplication.timeSinceStartup;
+                    secondsToAdd = (int)EditorApplication.timeSinceStartup;
                 } else {
                     // Save time elapsed from the last save time
                     DateTime lastSave = nextSaveTime.AddMinutes(-saveOnMinutes);
@@ -123,46 +119,54 @@ namespace Meaf75.Unity{
             timeRecorderInfo.totalRecordedTime += secondsToAdd;
 
             // Save the registry
-            SaveTimeRecorded(timeRecorderInfo);
+            SaveTimeRecorded();
 
             Debug.Log("Your develop time has been tracked");
             return true;
         }
 
-        public static void SaveTimeRecorded(TimeRecorderInfo info) {
+        public static void SaveTimeRecorded() {
             // Save the registry
-            PlayerPrefs.SetString(TimeRecorderExtras.TIME_RECORDER_REGISTRY, JsonUtility.ToJson(info));
-            PlayerPrefs.Save();
+            string path = pluginConfig.GetStoragePath();
 
-            if(TimeRecorderWindow.Instance)
+            string timeRecorderJson = JsonUtility.ToJson(timeRecorderInfo, pluginConfig.useLocalStorage && pluginConfig.usePrettyFormat);
+
+            if (string.IsNullOrEmpty(timeRecorderJson)) {
+                Debug.LogWarning("There is nothing to backup");
+                return;
+            }
+
+            File.WriteAllText(path, timeRecorderJson);
+
+            if (TimeRecorderWindow.Instance)
                 TimeRecorderWindow.Instance.RepaintWindow();
         }
-        
-        private static TimeRecorderInfo InitializeTimeRecorder(){
+
+        private static TimeRecorderInfo InitializeTimeRecorder() {
 
             Debug.Log("Inicializando time recorder");
 
             DateTime dateTime = DateTime.Now;
 
-            timeRecorderInfo = new TimeRecorderInfo(){
-                years =  new List<YearInfo>(),
+            timeRecorderInfo = new TimeRecorderInfo() {
+                years = new List<YearInfo>(),
                 totalRecordedTime = 0
             };
 
             // Setup current year
-            var year = new YearInfo(){
+            var year = new YearInfo() {
                 year = dateTime.Year,
                 months = new List<MonthInfo>()
             };
 
             // Setup current month
-            var month = new MonthInfo(){
+            var month = new MonthInfo() {
                 month = dateTime.Month,
                 dates = new List<DateInfo>()
             };
 
             // Setup current day
-            var day = new DateInfo(){
+            var day = new DateInfo() {
                 date = dateTime.Day,
                 timeInSeconds = 0,
             };
@@ -184,16 +188,16 @@ namespace Meaf75.Unity{
         }
 
         /// <summary> Setup time recorder, get save time </summary>
-        private static void InitializeSaveTime(){
+        private static void InitializeSaveTime() {
             // Do nothing if nextSaveTime is already setted
-            if(nextSaveTime != DateTime.MinValue){
+            if (nextSaveTime != DateTime.MinValue) {
                 return;
             }
 
             // Get reference to the next datetime ticks to save
             string textNextSave = PlayerPrefs.GetString(TimeRecorderExtras.NEXT_SAVE_TIME_PREF, "");
 
-            if(string.IsNullOrEmpty(textNextSave)){
+            if (string.IsNullOrEmpty(textNextSave)) {
                 // Refresh save time
                 textNextSave = ReCalculateNextSave();
             }
@@ -204,7 +208,7 @@ namespace Meaf75.Unity{
         }
 
         /// <summary> Calculate new save time </summary>
-        public static string ReCalculateNextSave(){
+        public static string ReCalculateNextSave() {
             // Create new reference of the next save time
             nextSaveTime = DateTime.Now;
             nextSaveTime = nextSaveTime.AddSeconds(saveOnMinutes * 60);
@@ -219,14 +223,14 @@ namespace Meaf75.Unity{
         }
 
         /// <summary> Returns TimeRecorderInfo based on the registry JSON data </summary>
-        public static TimeRecorderInfo LoadTimeRecorderInfoFromRegistry(){
+        public static TimeRecorderInfo LoadTimeRecorderInfoFromRegistry() {
             string timeRecorderJson = PlayerPrefs.GetString(TimeRecorderExtras.TIME_RECORDER_REGISTRY, "");
 
-            try{
+            try {
                 // Get data
                 var timeRecorderInfoData = JsonUtility.FromJson<TimeRecorderInfo>(timeRecorderJson);
                 return timeRecorderInfoData;
-            } catch(Exception){
+            } catch (Exception) {
                 Debug.LogError("Your time recorder registry JSON data is corrupted, please restart the Unity Editor");
             }
 
@@ -234,13 +238,13 @@ namespace Meaf75.Unity{
             return timeRecorderInfo;
         }
 
-        private static async Task WriteTextAsync(string filePath, string text){
+        private static async Task WriteTextAsync(string filePath, string text) {
             byte[] encodedText = Encoding.Unicode.GetBytes(text);
 
-            using(FileStream sourceStream = new FileStream(filePath, FileMode.Append, FileAccess.Write, FileShare.None,
-                bufferSize: 4096, useAsync: true)){
+            using (FileStream sourceStream = new FileStream(filePath, FileMode.Append, FileAccess.Write, FileShare.None,
+                bufferSize: 4096, useAsync: true)) {
                 await sourceStream.WriteAsync(encodedText, 0, encodedText.Length);
-                Debug.Log("File saved in: "+ filePath);
+                Debug.Log("File saved in: " + filePath);
             }
         }
     }

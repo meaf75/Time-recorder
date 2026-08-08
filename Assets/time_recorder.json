@@ -1,0 +1,287 @@
+{
+    "years": [
+        {
+            "year": 2020,
+            "months": [
+                {
+                    "month": 11,
+                    "dates": [
+                        {
+                            "date": 18,
+                            "timeInSeconds": 19200
+                        },
+                        {
+                            "date": 19,
+                            "timeInSeconds": 2400
+                        },
+                        {
+                            "date": 30,
+                            "timeInSeconds": 2100
+                        }
+                    ]
+                },
+                {
+                    "month": 12,
+                    "dates": [
+                        {
+                            "date": 1,
+                            "timeInSeconds": 8400
+                        },
+                        {
+                            "date": 2,
+                            "timeInSeconds": 600
+                        },
+                        {
+                            "date": 4,
+                            "timeInSeconds": 18300
+                        },
+                        {
+                            "date": 5,
+                            "timeInSeconds": 600
+                        },
+                        {
+                            "date": 6,
+                            "timeInSeconds": 15300
+                        },
+                        {
+                            "date": 8,
+                            "timeInSeconds": 1800
+                        },
+                        {
+                            "date": 19,
+                            "timeInSeconds": 12000
+                        },
+                        {
+                            "date": 26,
+                            "timeInSeconds": 10800
+                        },
+                        {
+                            "date": 27,
+                            "timeInSeconds": 42600
+                        },
+                        {
+                            "date": 28,
+                            "timeInSeconds": 6900
+                        },
+                        {
+                            "date": 29,
+                            "timeInSeconds": 18900
+                        },
+                        {
+                            "date": 30,
+                            "timeInSeconds": 4200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "year": 2021,
+            "months": [
+                {
+                    "month": 1,
+                    "dates": [
+                        {
+                            "date": 1,
+                            "timeInSeconds": 17100
+                        },
+                        {
+                            "date": 2,
+                            "timeInSeconds": 25200
+                        },
+                        {
+                            "date": 3,
+                            "timeInSeconds": 38700
+                        },
+                        {
+                            "date": 4,
+                            "timeInSeconds": 1200
+                        },
+                        {
+                            "date": 5,
+                            "timeInSeconds": 6900
+                        },
+                        {
+                            "date": 6,
+                            "timeInSeconds": 12900
+                        },
+                        {
+                            "date": 7,
+                            "timeInSeconds": 7500
+                        },
+                        {
+                            "date": 8,
+                            "timeInSeconds": 11400
+                        },
+                        {
+                            "date": 9,
+                            "timeInSeconds": 44100
+                        },
+                        {
+                            "date": 10,
+                            "timeInSeconds": 14400
+                        },
+                        {
+                            "date": 11,
+                            "timeInSeconds": 0
+                        },
+                        {
+                            "date": 16,
+                            "timeInSeconds": 6600
+                        },
+                        {
+                            "date": 17,
+                            "timeInSeconds": 19800
+                        },
+                        {
+                            "date": 18,
+                            "timeInSeconds": 11100
+                        },
+                        {
+                            "date": 19,
+                            "timeInSeconds": 900
+                        },
+                        {
+                            "date": 21,
+                            "timeInSeconds": 11100
+                        },
+                        {
+                            "date": 22,
+                            "timeInSeconds": 10200
+                        },
+                        {
+                            "date": 23,
+                            "timeInSeconds": 26400
+                        },
+                        {
+                            "date": 24,
+                            "timeInSeconds": 26700
+                        },
+                        {
+                            "date": 25,
+                            "timeInSeconds": 13200
+                        },
+                        {
+                            "date": 26,
+                            "timeInSeconds": 17700
+                        },
+                        {
+                            "date": 27,
+                            "timeInSeconds": 7200
+                        },
+                        {
+                            "date": 28,
+                            "timeInSeconds": 6000
+                        },
+                        {
+                            "date": 30,
+                            "timeInSeconds": 3000
+                        },
+                        {
+                            "date": 31,
+                            "timeInSeconds": 600
+                        }
+                    ]
+                },
+                {
+                    "month": 2,
+                    "dates": [
+                        {
+                            "date": 5,
+                            "timeInSeconds": 4500
+                        },
+                        {
+                            "date": 6,
+                            "timeInSeconds": 28200
+                        },
+                        {
+                            "date": 15,
+                            "timeInSeconds": 900
+                        },
+                        {
+                            "date": 27,
+                            "timeInSeconds": 27900
+                        },
+                        {
+                            "date": 28,
+                            "timeInSeconds": 30900
+                        }
+                    ]
+                },
+                {
+                    "month": 3,
+                    "dates": [
+                        {
+                            "date": 5,
+                            "timeInSeconds": 2700
+                        },
+                        {
+                            "date": 6,
+                            "timeInSeconds": 16500
+                        },
+                        {
+                            "date": 7,
+                            "timeInSeconds": 22200
+                        },
+                        {
+                            "date": 8,
+                            "timeInSeconds": 12000
+                        },
+                        {
+                            "date": 9,
+                            "timeInSeconds": 3900
+                        }
+                    ]
+                },
+                {
+                    "month": 12,
+                    "dates": [
+                        {
+                            "date": 2,
+                            "timeInSeconds": 2700
+                        },
+                        {
+                            "date": 4,
+                            "timeInSeconds": 16200
+                        },
+                        {
+                            "date": 5,
+                            "timeInSeconds": 25200
+                        },
+                        {
+                            "date": 6,
+                            "timeInSeconds": 4800
+                        },
+                        {
+                            "date": 11,
+                            "timeInSeconds": 17100
+                        },
+                        {
+                            "date": 12,
+                            "timeInSeconds": 18300
+                        },
+                        {
+                            "date": 9,
+                            "timeInSeconds": 600
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "year": 2026,
+            "months": [
+                {
+                    "month": 8,
+                    "dates": [
+                        {
+                            "date": 8,
+                            "timeInSeconds": 7800
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "totalRecordedTime": 750309
+}

@@ -5,11 +5,24 @@ Time recoder is an Unity Editor plugin that allow you an easy way to track devel
 
 <div class="page-break"></div>
 
-# Installation
+# Installation methods
 
-- Install via  Asset store:[![Image of time recorder path](./img/asset-store.webp)](https://assetstore.unity.com/packages/add-ons/time-recorder-190927)
+- Install via  Asset store:
 
-- Install via custom package: [TimeRecorder.unitypackage](./TimeRecorder.unitypackage)
+<a href="https://assetstore.unity.com/packages/add-ons/time-recorder-190927">
+    <img src="./img/asset-store.webp" width="400">
+</a>
+
+- From a git url
+    - Package Manager
+    - Click plus icon
+    - Install package from git URL...
+    - Paste the following url and click add
+
+```
+    https://github.com/meaf75/Time-recorder.git?path=/Packages/com.meaf75.timerecorder
+```
+
 
 <div class="page-break"></div>
 
@@ -63,3 +76,8 @@ after edit the value you can click save and it will restore the state of the ele
 - Now you can  pause the time recorder actions
 
 ![Image of time recorder repaint path](./img/repaint-option.webp)
+
+# Development
+Install package from git branch url
+
+    https://github.com/meaf75/Time-recorder.git?path=/Packages/com.meaf75.timerecorder#<the_new_branch_name>

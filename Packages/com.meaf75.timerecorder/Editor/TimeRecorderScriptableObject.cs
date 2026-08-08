@@ -18,7 +18,13 @@ public class TimeRecorderScriptableObject : ScriptableObject {
             return instance;
         }
 
-        var scriptableGuid = AssetDatabase.FindAssetGUIDs("t:" + typeof(TimeRecorderScriptableObject).Name)[0];
+        var guids = AssetDatabase.FindAssetGUIDs("t:" + typeof(TimeRecorderScriptableObject).Name);
+
+        if (guids.Length == 0) {
+            return null;
+        }
+
+        var scriptableGuid = guids[0];
         instance = AssetDatabase.LoadAssetByGUID<TimeRecorderScriptableObject>(scriptableGuid);
         return instance;
     }

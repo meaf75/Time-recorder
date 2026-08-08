@@ -30,14 +30,10 @@ public class TimeRecorderScriptableObject : ScriptableObject {
     }
 
     public string GetStoragePath() {
-        string path = "";
+        string path = Path.Combine(Application.dataPath, "time_recorder.json");
 
-        if (useLocalStorage) {
-            if (localStoragePath == TimeRecorderScriptableObject.DEFAULT_STORAGE_PATH) {
-                path = Path.Combine(Application.dataPath, "time_recorder.json");
-            } else {
-                path = localStoragePath;
-            }
+        if (useLocalStorage && localStoragePath != DEFAULT_STORAGE_PATH) {
+            path = localStoragePath;
         }
 
         return path;

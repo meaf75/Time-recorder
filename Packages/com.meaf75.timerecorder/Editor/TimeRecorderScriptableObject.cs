@@ -7,7 +7,9 @@ public class TimeRecorderScriptableObject : ScriptableObject {
 
     private static TimeRecorderScriptableObject instance;
 
-    public const string DEFAULT_STORAGE_PATH = "Assets/time_recorder.json~"; // without the "~" Unity will reimport the file every time it changes if is in /Assets 
+    const string DEFAULT_FILE_NAME = "time_recorder.json~"; // without the "~" Unity will reimport the file every time it changes if is in /Assets 
+
+    public const string DEFAULT_STORAGE_PATH = "Assets/" + DEFAULT_FILE_NAME;
 
     private const string CONFIG_ASSET_FOLDER = "Assets/Plugins";
     private const string CONFIG_ASSET_PATH = CONFIG_ASSET_FOLDER + "/TimeRecorderConfig.asset";
@@ -69,7 +71,7 @@ public class TimeRecorderScriptableObject : ScriptableObject {
     }
 
     public string GetStoragePath() {
-        string path = Path.Combine(Application.dataPath, "time_recorder.json");
+        string path = Path.Combine(Application.dataPath, DEFAULT_FILE_NAME);
 
         if (useLocalStorage && localStoragePath != DEFAULT_STORAGE_PATH) {
             path = localStoragePath;

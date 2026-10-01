@@ -68,6 +68,10 @@
         "*.slnx": "*.csproj"
     },
     "dotnet.defaultSolution": "Time recorder.slnx",
+    "dotnet.preferCSharpExtension": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.renderWhitespace": "boundary",
     "[csharp]": {
         "editor.defaultFormatter": "ms-dotnettools.csharp",
         "editor.formatOnSave": true,

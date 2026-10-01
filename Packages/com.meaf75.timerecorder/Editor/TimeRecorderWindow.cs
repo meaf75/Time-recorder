@@ -13,7 +13,7 @@ namespace Meaf75.Unity {
 
         public static TimeRecorderWindow Instance;
 
-        private static TimeRecorderInfo info;
+        private static TimeRecorderInfo info => TimeRecorder.timeRecorderInfo;
 
         private static readonly Vector2 windowSize = new Vector2(563, 560);
 
@@ -43,6 +43,7 @@ namespace Meaf75.Unity {
             Instance = this;
             selectedDate = DateTime.Now;
             pluginConfig = TimeRecorderScriptableObject.Get();
+
             DrawWindow();
         }
 
@@ -69,9 +70,7 @@ namespace Meaf75.Unity {
         }
 
         private void DrawWindow() {
-
             VisualElement root = rootVisualElement;
-            info = TimeRecorder.LoadTimeRecorderInfoFromRegistry();
 
             var timeRecorderTemplate = Resources.Load<VisualTreeAsset>(TimeRecorderExtras.CALENDAR_TEMPLATE_PATH);
             var timeRecorderTemplateStyle = Resources.Load<StyleSheet>(TimeRecorderExtras.CALENDAR_TEMPLATE_STYLE_PATH);
@@ -273,7 +272,8 @@ namespace Meaf75.Unity {
 
             if (info == null) {
                 // Can be null the first time
-                info = new TimeRecorderInfo();
+                Debug.LogWarning("data is loading");
+                return;
             }
 
             var editContainer = dayElement.Q<VisualElement>(DayContainerTemplateNames.EDIT_DAY_CONTAINER);
@@ -283,7 +283,7 @@ namespace Meaf75.Unity {
             var date = TimeRecorderExtras.GetDateByDayNameFormat(dayElement.name);
 
             var dateTime = new DateTime(date.year, date.month, date.day);
-            var dateTimeInfo = info.VerifyByDatetime(dateTime);
+            var dateTimeInfo = info.GetDateInfoByDatetime(dateTime);
 
             // User is editing this day?
             if (currentDayEditing == dayElement) {  // If true this btn is working as save

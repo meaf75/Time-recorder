@@ -26,9 +26,33 @@ namespace Meaf75.Unity {
 
         static TimeRecorder() {
             pluginConfig = TimeRecorderScriptableObject.Get();
+            LoadTimeRecorderData();
+
             // Restore callbacks
             EditorApplication.update += TimeRecorderUpdate;
             EditorApplication.quitting += () => SaveTimeRecorded(false);
+        }
+
+        private static void LoadTimeRecorderData() {
+            string json = pluginConfig.LoadSaveData();
+
+            // parse stored json data
+            try {
+                // Is a new time recorder?
+                if (string.IsNullOrEmpty(json)) {
+                    timeRecorderInfo = InitializeTimeRecorder();
+                } else {
+                    timeRecorderInfo = JsonUtility.FromJson<TimeRecorderInfo>(json);
+                }
+
+            } catch (Exception e) {
+                Debug.LogError("Any error ocurred trying to parse TimeRecorder JSON, a json file backup will be generated & data will be refreshed: " + e);
+
+                pluginConfig.DeleteSaveData();
+
+                // Save local backgup
+                timeRecorderInfo = InitializeTimeRecorder();
+            }
         }
 
         /// <summary> Update plugin in unity editor update event </summary>
@@ -71,35 +95,8 @@ namespace Meaf75.Unity {
         }
 
         private static bool SaveTimeRecorded(bool countdownCompleted) {
-            string timeRecorderJson = pluginConfig.LoadSaveData();
-
-            // parse stored json data
-            try {
-                // Is a new time recorder?
-                if (string.IsNullOrEmpty(timeRecorderJson)) {
-                    timeRecorderInfo = InitializeTimeRecorder();
-                } else {
-                    timeRecorderInfo = JsonUtility.FromJson<TimeRecorderInfo>(timeRecorderJson);
-                }
-
-            } catch (Exception e) {
-                Debug.LogError("Any error ocurred trying to parse TimeRecorder JSON, a json file backup will be generated & data will be refreshed: " + e);
-
-                pluginConfig.DeleteSaveData();
-
-                // Save local backgup
-                string fileName = string.Format(TimeRecorderExtras.CORRUPTED_JSON_BACKUP, DateTime.Now.Ticks);
-                string path = Path.Combine(Application.dataPath, fileName);
-                Task saveBackup = WriteTextAsync(path, timeRecorderJson);
-
-                // Save Data into the next iteration
-                return false;
-            }
-
-            #region Validate timeRecorderInfo object
             var currentTime = DateTime.Now;
-            var dateTimeInfo = timeRecorderInfo.VerifyByDatetime(currentTime);
-            #endregion
+            var dateTimeInfo = timeRecorderInfo.GetDateInfoByDatetime(currentTime);
 
             int secondsToAdd = saveOnMinutes * 60;
 
@@ -241,16 +238,6 @@ namespace Meaf75.Unity {
 
             // Return cached timeRecorderInfo data
             return timeRecorderInfo;
-        }
-
-        private static async Task WriteTextAsync(string filePath, string text) {
-            byte[] encodedText = Encoding.Unicode.GetBytes(text);
-
-            using (FileStream sourceStream = new FileStream(filePath, FileMode.Append, FileAccess.Write, FileShare.None,
-                bufferSize: 4096, useAsync: true)) {
-                await sourceStream.WriteAsync(encodedText, 0, encodedText.Length);
-                Debug.Log("File saved in: " + filePath);
-            }
         }
     }
 }

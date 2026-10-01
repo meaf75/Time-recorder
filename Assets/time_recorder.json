@@ -276,12 +276,33 @@
                     "dates": [
                         {
                             "date": 8,
-                            "timeInSeconds": 9300
+                            "timeInSeconds": 13200
+                        }
+                    ]
+                },
+                {
+                    "month": 9,
+                    "dates": [
+                        {
+                            "date": 28,
+                            "timeInSeconds": 5400
+                        },
+                        {
+                            "date": 29,
+                            "timeInSeconds": 0
+                        },
+                        {
+                            "date": 30,
+                            "timeInSeconds": 1200
+                        },
+                        {
+                            "date": 27,
+                            "timeInSeconds": 1200
                         }
                     ]
                 }
             ]
         }
     ],
-    "totalRecordedTime": 751827
+    "totalRecordedTime": 763945
 }

@@ -7,7 +7,7 @@ public class TimeRecorderScriptableObject : ScriptableObject {
 
     private static TimeRecorderScriptableObject instance;
 
-    public const string DEFAULT_STORAGE_PATH = "Assets/time_recorder.json";
+    public const string DEFAULT_STORAGE_PATH = "Assets/time_recorder.json~"; // without the "~" Unity will reimport the file every time it changes if is in /Assets 
 
     private const string CONFIG_ASSET_FOLDER = "Assets/Plugins";
     private const string CONFIG_ASSET_PATH = CONFIG_ASSET_FOLDER + "/TimeRecorderConfig.asset";
